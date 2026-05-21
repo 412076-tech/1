@@ -1,0 +1,232 @@
+:root {
+  --bg: #f4f7ff;
+  --card: #ffffff;
+  --panel: #eef2ff;
+  --border: #c5d2ff;
+  --text: #1d1f29;
+  --accent: #5a6cff;
+  --shadow: 0 18px 40px rgba(20, 44, 122, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+  background: radial-gradient(circle at top, #dfe7ff 0%, #f4f7ff 45%, #ffffff 100%);
+  color: var(--text);
+}
+
+.app-shell {
+  display: grid;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 0 18px 32px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr);
+  align-items: start;
+}
+
+.flashcard-section,
+.control-panel {
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.flashcard-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flashcard {
+  width: min(520px, 100%);
+  aspect-ratio: 4 / 3;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s ease;
+  cursor: pointer;
+}
+
+.flashcard.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  padding: 28px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--card);
+  border: 1px solid rgba(90, 108, 255, 0.12);
+}
+
+.card-front {
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+.word-label {
+  color: #6a76d6;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3rem, 5vw, 4.4rem);
+  letter-spacing: -0.06em;
+}
+
+.part-of-speech,
+.translation,
+.example {
+  margin: 16px 0 0;
+  line-height: 1.6;
+}
+
+.part-of-speech {
+  color: #5a6cff;
+  font-weight: 600;
+}
+
+.translation {
+  font-size: 1.25rem;
+}
+
+.example {
+  color: #4a4f66;
+}
+
+.flip-button {
+  margin-top: 18px;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #5a6cff, #3f50d0);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-navigation {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.card-navigation button {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: #eef2ff;
+  color: #3f50d0;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-navigation button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.page-indicator {
+  min-width: 92px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #4a4f66;
+}
+
+.flip-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px rgba(90, 108, 255, 0.24);
+}
+
+.control-panel h2 {
+  margin-top: 0;
+  color: #2d3063;
+}
+
+.control-panel label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+
+.control-panel input,
+.control-panel textarea {
+  width: 100%;
+  border: 1px solid #d7dcf9;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-top: 8px;
+  font-size: 1rem;
+  background: #fafbff;
+  color: var(--text);
+}
+
+.control-panel textarea {
+  resize: vertical;
+}
+
+.panel-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.control-panel button {
+  flex: 1;
+  min-width: 150px;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#fillButton {
+  background: #f5f7ff;
+  color: #3f50d0;
+}
+
+#updateButton {
+  background: #5a6cff;
+  color: white;
+}
+
+.control-panel button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px rgba(90, 108, 255, 0.18);
+}
+
+.hint {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin-top: 18px;
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+}

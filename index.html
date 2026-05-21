@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>背單字系統</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="flashcard-section">
+      <div class="flashcard" id="flashcard">
+        <div class="card-face card-front" id="cardFront">
+          <div class="word-label">英文單字</div>
+          <h1 id="wordText">apple</h1>
+          <p class="part-of-speech" id="wordPos">(n.)</p>
+          <p class="translation" id="wordTranslation">蘋果</p>
+          <p class="example" id="wordExample">例句：I eat an apple every morning.</p>
+        </div>
+        <div class="card-face card-back" id="cardBack">
+          <h2>詳細資訊</h2>
+          <p><strong>英文：</strong><span id="backWord">apple</span></p>
+          <p><strong>中文：</strong><span id="backTranslation">蘋果</span></p>
+          <p><strong>詞性：</strong><span id="backPos">n.</span></p>
+          <p><strong>例句：</strong><span id="backExample">I eat an apple every morning.</span></p>
+        </div>
+      </div>
+      <div class="card-navigation">
+        <button id="prevButton">上一頁</button>
+        <div class="page-indicator" id="pageIndicator">1 / 1</div>
+        <button id="nextButton">下一頁</button>
+      </div>
+      <button class="flip-button" id="flipButton">翻面</button>
+    </section>
+
+    <aside class="control-panel">
+      <h2>控制面板</h2>
+      <label>
+        單字（英文）
+        <input type="text" id="inputWord" placeholder="輸入英文單字" />
+      </label>
+      <label>
+        中文翻譯
+        <input type="text" id="inputTranslation" placeholder="中文翻譯" />
+      </label>
+      <label>
+        詞性
+        <input type="text" id="inputPos" placeholder="例如 n., v., adj." />
+      </label>
+      <label>
+        例句
+        <textarea id="inputExample" placeholder="例句..." rows="3"></textarea>
+      </label>
+      <div class="panel-buttons">
+        <button id="fillButton">自動填入範例資料</button>
+        <button id="updateButton">更新卡片內容</button>
+        <button id="saveButton">儲存卡片</button>
+      </div>
+      <p class="hint">輸入資料後可按「儲存卡片」，也可先按「自動填入範例資料」補齊內容。</p>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
